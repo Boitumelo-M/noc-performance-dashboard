@@ -1,0 +1,33 @@
+model Model
+	culture: en-GB
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-ZA
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["DataFolder","dim_date","dim_fault","dim_priority","dim_site","dim_technician","fact_incidents_raw","fact_site_availability_daily"]
+
+annotation PBI_ProTooling = ["MCP-PBIModeling","DevMode"]
+
+ref table dim_date
+ref table DateTableTemplate_691de5d6-1a2c-4a00-9011-9c15fb2240b0
+ref table LocalDateTable_4ee2211c-9f05-4d2d-9245-c2303b44e12b
+ref table LocalDateTable_f482f3cd-8fe1-4267-9668-2bee0678ac6e
+ref table dim_fault
+ref table dim_priority
+ref table dim_site
+ref table dim_technician
+ref table fact_incidents_raw
+ref table LocalDateTable_fb0d1819-3bb6-4965-8e79-ad57aba7b520
+ref table LocalDateTable_33232bf6-8dd2-4ca9-8174-21f8d6a04a80
+ref table LocalDateTable_b54f6090-b136-4fc4-b035-f9d561bebc11
+ref table fact_site_availability_daily
+ref table LocalDateTable_61704425-8056-4b69-82f6-99ddb3bc747a
+ref table _Measures
+
+ref cultureInfo en-GB
+

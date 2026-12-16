@@ -1,0 +1,83 @@
+/// Tower sites, with province, site type and power setup. Synthetic data.
+table dim_site
+	lineageTag: 59c75947-5372-4a6c-b20a-2bb7100e67ac
+
+	/// Unique site key, for example S0001.
+	column site_id
+		dataType: string
+		lineageTag: 00d8a138-5ea9-4019-bd1a-081f39965c74
+		summarizeBy: none
+		sourceColumn: site_id
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Province code and tower number, for example GP-TWR-014.
+	column site_name
+		dataType: string
+		lineageTag: c3953dde-6334-4e4d-ba8f-d1b742a526e2
+		summarizeBy: none
+		sourceColumn: site_name
+
+		annotation SummarizationSetBy = Automatic
+
+	/// South African province, with spellings standardised.
+	column region
+		dataType: string
+		lineageTag: e3ac2435-f109-4464-b5ac-ca527277612c
+		summarizeBy: none
+		sourceColumn: region
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Greenfield, Rooftop or In-building.
+	column site_type
+		dataType: string
+		lineageTag: 6b3c9cd8-d06a-4446-b970-2b37d662c507
+		summarizeBy: none
+		sourceColumn: site_type
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Power setup: Grid only, Grid + Generator, Grid + Battery or Solar hybrid.
+	column power_config
+		dataType: string
+		lineageTag: d76500f6-a2e8-45df-9cb0-dfe78e7f4131
+		summarizeBy: none
+		sourceColumn: power_config
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Number of operators (tenants) on the tower, 1 to 4.
+	column tenancy_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 214b849e-0f96-42a8-9319-fe8c2af4ff26
+		summarizeBy: sum
+		sourceColumn: tenancy_count
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Year the site went live.
+	column commissioned_year
+		dataType: int64
+		formatString: 0
+		lineageTag: 67fdb6ec-d918-4aa5-9ead-e0800215f49f
+		summarizeBy: none
+		sourceColumn: commissioned_year
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_site = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\dim_site.csv"),[Delimiter=",", Columns=7, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"site_id", type text}, {"site_name", type text}, {"region", type text}, {"site_type", type text}, {"power_config", type text}, {"tenancy_count", Int64.Type}, {"commissioned_year", Int64.Type}}, "en-US"),
+				    // Map messy spellings to the official province names
+				    #"Standardised Region" = Table.TransformColumns(#"Changed Type", {{"region", each let t = Text.Trim(_) in if Text.Lower(t) = "gauteng" then "Gauteng" else if t = "KZN" then "KwaZulu-Natal" else if t = "W Cape" then "Western Cape" else t, type text}})
+				in
+				    #"Standardised Region"
+
+	annotation PBI_ResultType = Table
+

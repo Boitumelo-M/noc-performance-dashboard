@@ -1,0 +1,58 @@
+relationship 210cdc5b-140e-48e9-a502-dab94526fc5f
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dim_date.date
+	toColumn: LocalDateTable_4ee2211c-9f05-4d2d-9245-c2303b44e12b.Date
+
+relationship b3122f20-b8b2-4069-89f1-5a13bde9966c
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dim_date.year_month
+	toColumn: LocalDateTable_f482f3cd-8fe1-4267-9668-2bee0678ac6e.Date
+
+relationship 0263139c-418a-426d-a1b1-f93064d02c4b
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fact_incidents_raw.opened_at
+	toColumn: LocalDateTable_fb0d1819-3bb6-4965-8e79-ad57aba7b520.Date
+
+relationship 52f9ff2d-0127-42de-92ba-a93d7be5ec21
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fact_incidents_raw.acknowledged_at
+	toColumn: LocalDateTable_33232bf6-8dd2-4ca9-8174-21f8d6a04a80.Date
+
+relationship e99c00fc-b09e-42f1-8bbe-458745a22f8f
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fact_incidents_raw.resolved_at
+	toColumn: LocalDateTable_b54f6090-b136-4fc4-b035-f9d561bebc11.Date
+
+relationship AutoDetected_095321b0-f7a0-4520-9bc7-4c9403fef1a9
+	fromColumn: fact_incidents_raw.site_id
+	toColumn: dim_site.site_id
+
+relationship 0a493cf4-e9ee-496c-95c1-16bc66a8789b
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fact_site_availability_daily.date
+	toColumn: LocalDateTable_61704425-8056-4b69-82f6-99ddb3bc747a.Date
+
+relationship AutoDetected_2af8f5ff-f76e-46b5-9bfe-48c022083a9d
+	fromColumn: fact_site_availability_daily.site_id
+	toColumn: dim_site.site_id
+
+relationship Incidents_Priority
+	fromColumn: fact_incidents_raw.priority
+	toColumn: dim_priority.priority
+
+relationship Incidents_Fault
+	fromColumn: fact_incidents_raw.fault_code
+	toColumn: dim_fault.fault_code
+
+relationship Incidents_Technician
+	fromColumn: fact_incidents_raw.assigned_tech_id
+	toColumn: dim_technician.tech_id
+
+relationship Incidents_Date
+	fromColumn: fact_incidents_raw.opened_date
+	toColumn: dim_date.date
+
+relationship Availability_Date
+	fromColumn: fact_site_availability_daily.date
+	toColumn: dim_date.date
+

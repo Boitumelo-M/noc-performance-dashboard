@@ -1,0 +1,251 @@
+site_id,site_name,region,site_type,power_config,tenancy_count,commissioned_year
+S0001,MP-TWR-001,Mpumalanga,Rooftop,Grid + Battery,2,2014
+S0002,KZN-TWR-001,KwaZulu-Natal,Greenfield,Grid + Battery,3,2008
+S0003,NW-TWR-001,North West,Greenfield,Grid only,2,2011
+S0004,LP-TWR-001,Limpopo,Rooftop,Grid + Generator,1,2006
+S0005,GP-TWR-001,Gauteng,In-building,Grid + Generator,1,2015
+S0006,NC-TWR-001,Northern Cape,Greenfield,Grid only,1,2007
+S0007,LP-TWR-002,Limpopo,Greenfield,Grid only,2,2014
+S0008,MP-TWR-002,Mpumalanga,Greenfield,Grid + Generator,2,2017
+S0009,GP-TWR-002,gauteng ,Rooftop,Grid + Battery,1,2013
+S0010,KZN-TWR-002,KwaZulu-Natal,Greenfield,Grid + Generator,2,2007
+S0011,KZN-TWR-003,KwaZulu-Natal,Greenfield,Grid only,2,2022
+S0012,FS-TWR-001,Free State,Greenfield,Grid + Battery,1,2014
+S0013,EC-TWR-001,Eastern Cape,In-building,Grid only,3,2020
+S0014,MP-TWR-003,Mpumalanga,In-building,Grid + Battery,3,2022
+S0015,KZN-TWR-004,KwaZulu-Natal,Rooftop,Grid + Battery,1,2020
+S0016,GP-TWR-003,Gauteng,Greenfield,Grid + Battery,2,2014
+S0017,WC-TWR-001,Western Cape,Greenfield,Grid + Battery,1,2005
+S0018,GP-TWR-004,Gauteng,Greenfield,Grid + Generator,1,2006
+S0019,MP-TWR-004,Mpumalanga,Greenfield,Grid + Generator,2,2012
+S0020,EC-TWR-002,Eastern Cape,Rooftop,Grid + Generator,4,2011
+S0021,LP-TWR-003,Limpopo,In-building,Grid + Generator,2,2013
+S0022,KZN-TWR-005,KwaZulu-Natal,Rooftop,Grid + Battery,3,2014
+S0023,NC-TWR-002,Northern Cape,Greenfield,Grid + Battery,1,2007
+S0024,NW-TWR-002,North West,Greenfield,Grid + Battery,3,2018
+S0025,MP-TWR-005,Mpumalanga,Greenfield,Grid + Battery,1,2016
+S0026,GP-TWR-005,Gauteng,Greenfield,Solar hybrid,1,2018
+S0027,WC-TWR-002,Western Cape,In-building,Grid + Battery,2,2012
+S0028,GP-TWR-006,Gauteng,Rooftop,Solar hybrid,1,2019
+S0029,GP-TWR-007,Gauteng,Rooftop,Grid only,2,2007
+S0030,EC-TWR-003,Eastern Cape,Rooftop,Grid + Generator,2,2007
+S0031,LP-TWR-004,Limpopo,Greenfield,Grid + Battery,3,2014
+S0032,FS-TWR-002,Free State,Rooftop,Solar hybrid,1,2013
+S0033,KZN-TWR-006,KwaZulu-Natal,Greenfield,Grid only,2,2018
+S0034,KZN-TWR-007,KwaZulu-Natal,Rooftop,Grid + Battery,2,2012
+S0035,WC-TWR-003,Western Cape,Rooftop,Grid + Battery,1,2019
+S0036,GP-TWR-008,Gauteng,Greenfield,Grid + Generator,1,2011
+S0037,GP-TWR-009,Gauteng,In-building,Grid + Generator,2,2006
+S0038,WC-TWR-004,Western Cape,Rooftop,Solar hybrid,3,2018
+S0039,GP-TWR-010,Gauteng,Greenfield,Grid + Generator,4,2004
+S0040,EC-TWR-004,Eastern Cape,In-building,Grid only,3,2018
+S0041,KZN-TWR-008,KwaZulu-Natal,Rooftop,Grid only,2,2004
+S0042,MP-TWR-006,Mpumalanga,Greenfield,Grid + Generator,3,2017
+S0043,LP-TWR-005,Limpopo,Greenfield,Grid + Generator,2,2004
+S0044,KZN-TWR-009,KZN,In-building,Grid + Battery,1,2010
+S0045,MP-TWR-007,Mpumalanga,In-building,Grid + Battery,1,2019
+S0046,MP-TWR-008,Mpumalanga,Greenfield,Solar hybrid,2,2020
+S0047,KZN-TWR-010,KwaZulu-Natal,Rooftop,Grid only,3,2021
+S0048,GP-TWR-011,Gauteng,Greenfield,Grid only,3,2004
+S0049,EC-TWR-005,Eastern Cape,Greenfield,Solar hybrid,2,2022
+S0050,GP-TWR-012,Gauteng,Greenfield,Grid only,2,2004
+S0051,GP-TWR-013,Gauteng,Rooftop,Grid + Generator,3,2008
+S0052,GP-TWR-014,Gauteng,Rooftop,Solar hybrid,3,2005
+S0053,MP-TWR-009,Mpumalanga,Rooftop,Grid + Battery,1,2013
+S0054,EC-TWR-006,Eastern Cape,Greenfield,Grid + Generator,3,2008
+S0055,LP-TWR-006,Limpopo,Rooftop,Grid + Battery,1,2020
+S0056,MP-TWR-010,Mpumalanga,Greenfield,Grid + Generator,3,2018
+S0057,KZN-TWR-011,KZN,In-building,Grid + Battery,1,2005
+S0058,WC-TWR-005,Western Cape,Greenfield,Solar hybrid,3,2016
+S0059,GP-TWR-015,Gauteng,Greenfield,Grid only,1,2011
+S0060,GP-TWR-016,Gauteng,Greenfield,Grid + Battery,2,2023
+S0061,EC-TWR-007,Eastern Cape,Rooftop,Grid only,4,2014
+S0062,WC-TWR-006,Western Cape,Rooftop,Grid + Battery,2,2010
+S0063,WC-TWR-007,Western Cape,In-building,Grid only,2,2017
+S0064,LP-TWR-007,Limpopo,Greenfield,Grid only,1,2012
+S0065,EC-TWR-008,Eastern Cape,Greenfield,Grid + Generator,2,2019
+S0066,WC-TWR-008,Western Cape,Rooftop,Grid + Generator,2,2016
+S0067,WC-TWR-009,Western Cape,Greenfield,Grid + Generator,2,2022
+S0068,KZN-TWR-012,KwaZulu-Natal,Greenfield,Grid + Generator,1,2004
+S0069,GP-TWR-017,Gauteng,Rooftop,Grid + Generator,3,2014
+S0070,KZN-TWR-013,KwaZulu-Natal,Rooftop,Grid + Generator,3,2016
+S0071,GP-TWR-018,Gauteng,Greenfield,Grid + Generator,2,2014
+S0072,KZN-TWR-014,KwaZulu-Natal,Greenfield,Grid + Battery,3,2011
+S0073,NW-TWR-003,North West,In-building,Grid + Generator,2,2009
+S0074,GP-TWR-019,Gauteng,Greenfield,Grid + Battery,2,2019
+S0075,GP-TWR-020,Gauteng,Greenfield,Grid only,3,2020
+S0076,GP-TWR-021,Gauteng,Greenfield,Grid + Generator,1,2005
+S0077,GP-TWR-022,Gauteng,Greenfield,Grid + Battery,1,2012
+S0078,EC-TWR-009,Eastern Cape,Rooftop,Grid + Generator,1,2020
+S0079,WC-TWR-010,Western Cape,Rooftop,Grid only,2,2014
+S0080,MP-TWR-011,Mpumalanga,In-building,Grid + Battery,2,2023
+S0081,EC-TWR-010,Eastern Cape,Rooftop,Grid + Battery,2,2022
+S0082,KZN-TWR-015,KwaZulu-Natal,Greenfield,Grid + Generator,2,2016
+S0083,MP-TWR-012,Mpumalanga,Greenfield,Grid + Generator,3,2022
+S0084,GP-TWR-023,Gauteng,Rooftop,Grid + Battery,4,2023
+S0085,GP-TWR-024,Gauteng,Greenfield,Grid + Generator,2,2010
+S0086,GP-TWR-025,Gauteng,Rooftop,Grid + Generator,2,2005
+S0087,LP-TWR-008,Limpopo,Greenfield,Grid + Generator,3,2022
+S0088,WC-TWR-011,Western Cape,Greenfield,Grid + Generator,2,2004
+S0089,GP-TWR-026,Gauteng,Rooftop,Grid + Generator,1,2009
+S0090,WC-TWR-012,Western Cape,Rooftop,Grid + Battery,2,2008
+S0091,GP-TWR-027,Gauteng,Rooftop,Grid + Battery,1,2018
+S0092,LP-TWR-009,Limpopo,Greenfield,Grid + Generator,3,2011
+S0093,KZN-TWR-016,KwaZulu-Natal,Greenfield,Grid + Battery,3,2011
+S0094,KZN-TWR-017,KwaZulu-Natal,In-building,Grid + Generator,3,2014
+S0095,KZN-TWR-018,KwaZulu-Natal,Greenfield,Grid + Generator,2,2014
+S0096,EC-TWR-011,Eastern Cape,Greenfield,Solar hybrid,2,2006
+S0097,KZN-TWR-019,KwaZulu-Natal,Greenfield,Grid + Generator,1,2009
+S0098,GP-TWR-028,Gauteng,In-building,Grid + Generator,2,2004
+S0099,GP-TWR-029,Gauteng,Rooftop,Grid only,1,2007
+S0100,FS-TWR-003,Free State,Rooftop,Solar hybrid,2,2018
+S0101,NW-TWR-004,North West,Greenfield,Grid + Battery,3,2014
+S0102,LP-TWR-010,Limpopo,In-building,Grid + Battery,3,2018
+S0103,GP-TWR-030,Gauteng,Greenfield,Grid + Battery,2,2016
+S0104,FS-TWR-004,Free State,Rooftop,Solar hybrid,4,2015
+S0105,MP-TWR-013,Mpumalanga,Greenfield,Grid + Battery,3,2016
+S0106,LP-TWR-011,Limpopo,Greenfield,Grid only,3,2010
+S0107,KZN-TWR-020,KwaZulu-Natal,Greenfield,Solar hybrid,2,2010
+S0108,GP-TWR-031,Gauteng,Greenfield,Grid + Battery,1,2023
+S0109,GP-TWR-032,Gauteng,Rooftop,Grid + Battery,4,2012
+S0110,NW-TWR-005,North West,Greenfield,Grid + Generator,1,2020
+S0111,KZN-TWR-021,KwaZulu-Natal,Greenfield,Grid + Battery,3,2017
+S0112,GP-TWR-033,Gauteng,Rooftop,Grid + Battery,3,2019
+S0113,KZN-TWR-022,KwaZulu-Natal,Greenfield,Grid + Generator,2,2008
+S0114,WC-TWR-013,Western Cape,Greenfield,Grid + Generator,2,2021
+S0115,GP-TWR-034,Gauteng,Greenfield,Grid + Generator,3,2016
+S0116,NW-TWR-006,North West,Greenfield,Grid + Battery,2,2017
+S0117,LP-TWR-012,Limpopo,Rooftop,Grid + Generator,2,2012
+S0118,LP-TWR-013,Limpopo,Greenfield,Solar hybrid,1,2011
+S0119,KZN-TWR-023,KwaZulu-Natal,Greenfield,Grid + Generator,3,2012
+S0120,EC-TWR-012,Eastern Cape,In-building,Grid + Generator,2,2020
+S0121,WC-TWR-014,Western Cape,Greenfield,Grid + Generator,4,2021
+S0122,EC-TWR-013,Eastern Cape,Rooftop,Grid + Generator,3,2018
+S0123,GP-TWR-035,Gauteng,Greenfield,Grid only,2,2005
+S0124,KZN-TWR-024,KZN,Greenfield,Grid only,2,2005
+S0125,GP-TWR-036,Gauteng,Rooftop,Grid + Generator,2,2021
+S0126,WC-TWR-015,Western Cape,Rooftop,Grid + Generator,1,2023
+S0127,KZN-TWR-025,KwaZulu-Natal,Rooftop,Grid + Generator,2,2021
+S0128,GP-TWR-037,Gauteng,Greenfield,Grid + Battery,2,2022
+S0129,GP-TWR-038,Gauteng,Rooftop,Grid + Generator,1,2009
+S0130,WC-TWR-016,Western Cape,Greenfield,Grid + Battery,1,2010
+S0131,GP-TWR-039,Gauteng,Rooftop,Grid + Battery,3,2016
+S0132,FS-TWR-005,Free State,Greenfield,Solar hybrid,2,2012
+S0133,WC-TWR-017,W Cape,Rooftop,Solar hybrid,3,2013
+S0134,KZN-TWR-026,KwaZulu-Natal,Rooftop,Grid only,2,2007
+S0135,WC-TWR-018,Western Cape,In-building,Grid + Generator,2,2006
+S0136,GP-TWR-040,Gauteng,In-building,Grid only,1,2004
+S0137,FS-TWR-006,Free State,Greenfield,Grid only,2,2009
+S0138,WC-TWR-019,Western Cape,Greenfield,Grid only,1,2014
+S0139,MP-TWR-014,Mpumalanga,Greenfield,Grid only,2,2012
+S0140,GP-TWR-041,Gauteng,Greenfield,Grid + Generator,2,2008
+S0141,WC-TWR-020,Western Cape,Greenfield,Grid only,3,2007
+S0142,WC-TWR-021,Western Cape,Greenfield,Grid + Generator,2,2004
+S0143,FS-TWR-007,Free State,Greenfield,Grid + Battery,3,2014
+S0144,WC-TWR-022,W Cape,Greenfield,Grid + Generator,2,2009
+S0145,WC-TWR-023,Western Cape,Rooftop,Grid + Generator,2,2008
+S0146,GP-TWR-042,Gauteng,Greenfield,Grid + Generator,3,2022
+S0147,KZN-TWR-027,KwaZulu-Natal,Greenfield,Grid only,1,2004
+S0148,WC-TWR-024,Western Cape,Greenfield,Grid + Generator,1,2022
+S0149,KZN-TWR-028,KwaZulu-Natal,Greenfield,Grid + Battery,1,2005
+S0150,GP-TWR-043,Gauteng,Rooftop,Grid + Battery,1,2015
+S0151,MP-TWR-015,Mpumalanga,Rooftop,Grid + Battery,1,2021
+S0152,NW-TWR-007,North West,Rooftop,Grid + Generator,3,2019
+S0153,GP-TWR-044,Gauteng,Greenfield,Grid + Battery,4,2005
+S0154,WC-TWR-025,Western Cape,Rooftop,Grid + Generator,3,2011
+S0155,GP-TWR-045,Gauteng,Rooftop,Grid + Generator,2,2016
+S0156,EC-TWR-014,Eastern Cape,Greenfield,Grid only,2,2010
+S0157,GP-TWR-046,Gauteng,Greenfield,Grid + Generator,3,2020
+S0158,EC-TWR-015,Eastern Cape,Rooftop,Grid + Generator,3,2018
+S0159,LP-TWR-014,Limpopo,Rooftop,Grid only,1,2017
+S0160,LP-TWR-015,Limpopo,Greenfield,Grid + Generator,4,2017
+S0161,GP-TWR-047,Gauteng,Greenfield,Grid only,4,2015
+S0162,FS-TWR-008,Free State,Greenfield,Solar hybrid,3,2015
+S0163,GP-TWR-048,Gauteng,Greenfield,Grid + Battery,1,2018
+S0164,GP-TWR-049,Gauteng,Rooftop,Grid + Generator,2,2005
+S0165,WC-TWR-026,Western Cape,Rooftop,Grid only,2,2007
+S0166,KZN-TWR-029,KwaZulu-Natal,Rooftop,Grid + Generator,2,2008
+S0167,MP-TWR-016,Mpumalanga,Rooftop,Grid + Generator,2,2014
+S0168,MP-TWR-017,Mpumalanga,Rooftop,Grid + Battery,4,2018
+S0169,KZN-TWR-030,KwaZulu-Natal,Greenfield,Grid + Generator,1,2004
+S0170,FS-TWR-009,Free State,Greenfield,Grid + Generator,1,2019
+S0171,GP-TWR-050,Gauteng,Rooftop,Grid + Generator,2,2013
+S0172,WC-TWR-027,Western Cape,In-building,Grid + Generator,1,2006
+S0173,GP-TWR-051,Gauteng,Rooftop,Solar hybrid,1,2010
+S0174,FS-TWR-010,Free State,Rooftop,Grid + Battery,2,2013
+S0175,GP-TWR-052,Gauteng,Greenfield,Grid + Battery,3,2014
+S0176,GP-TWR-053,Gauteng,Rooftop,Grid only,3,2019
+S0177,KZN-TWR-031,KwaZulu-Natal,Rooftop,Grid + Battery,1,2004
+S0178,NC-TWR-003,Northern Cape,Rooftop,Grid only,4,2008
+S0179,NW-TWR-008,North West,Greenfield,Grid + Battery,3,2016
+S0180,LP-TWR-016,Limpopo,Greenfield,Grid + Battery,2,2011
+S0181,NW-TWR-009,North West,Greenfield,Grid + Battery,4,2014
+S0182,NW-TWR-010,North West,Greenfield,Grid + Generator,2,2013
+S0183,WC-TWR-028,Western Cape,Greenfield,Grid + Generator,2,2004
+S0184,KZN-TWR-032,KwaZulu-Natal,In-building,Grid + Generator,1,2010
+S0185,MP-TWR-018,Mpumalanga,Rooftop,Solar hybrid,1,2013
+S0186,EC-TWR-016,Eastern Cape,Greenfield,Grid + Generator,2,2008
+S0187,KZN-TWR-033,KwaZulu-Natal,Greenfield,Grid only,2,2005
+S0188,GP-TWR-054,Gauteng,Rooftop,Grid + Generator,1,2023
+S0189,LP-TWR-017,Limpopo,Greenfield,Grid + Generator,3,2010
+S0190,GP-TWR-055,Gauteng,In-building,Solar hybrid,4,2021
+S0191,FS-TWR-011,Free State,In-building,Grid only,1,2022
+S0192,GP-TWR-056,Gauteng,Rooftop,Grid only,3,2010
+S0193,GP-TWR-057,gauteng ,Rooftop,Grid + Generator,1,2005
+S0194,MP-TWR-019,Mpumalanga,Greenfield,Grid + Battery,2,2009
+S0195,GP-TWR-058,Gauteng,Rooftop,Grid + Generator,2,2020
+S0196,GP-TWR-059,Gauteng,Rooftop,Grid + Battery,1,2012
+S0197,WC-TWR-029,Western Cape,In-building,Grid only,3,2018
+S0198,NW-TWR-011,North West,Greenfield,Grid + Battery,1,2006
+S0199,GP-TWR-060,Gauteng,Greenfield,Grid + Generator,1,2021
+S0200,KZN-TWR-034,KwaZulu-Natal,Rooftop,Grid + Battery,2,2018
+S0201,MP-TWR-020,Mpumalanga,Greenfield,Grid + Generator,1,2009
+S0202,NC-TWR-004,Northern Cape,In-building,Solar hybrid,3,2007
+S0203,WC-TWR-030,Western Cape,Greenfield,Grid + Generator,2,2011
+S0204,GP-TWR-061,Gauteng,Greenfield,Grid only,1,2014
+S0205,GP-TWR-062,Gauteng,In-building,Grid + Generator,4,2006
+S0206,GP-TWR-063,Gauteng,Rooftop,Grid + Generator,1,2007
+S0207,GP-TWR-064,Gauteng,Greenfield,Grid only,3,2004
+S0208,EC-TWR-017,Eastern Cape,Rooftop,Grid + Generator,2,2010
+S0209,GP-TWR-065,Gauteng,Greenfield,Grid + Generator,4,2006
+S0210,WC-TWR-031,Western Cape,Rooftop,Grid + Generator,1,2020
+S0211,LP-TWR-018,Limpopo,In-building,Grid + Generator,1,2022
+S0212,WC-TWR-032,Western Cape,Rooftop,Grid + Battery,3,2010
+S0213,GP-TWR-066,Gauteng,Rooftop,Grid + Generator,4,2014
+S0214,MP-TWR-021,Mpumalanga,Rooftop,Grid only,4,2012
+S0215,LP-TWR-019,Limpopo,Greenfield,Grid only,2,2019
+S0216,LP-TWR-020,Limpopo,Greenfield,Grid + Battery,2,2006
+S0217,GP-TWR-067,Gauteng,In-building,Grid + Generator,3,2018
+S0218,GP-TWR-068,Gauteng,Rooftop,Grid + Generator,2,2013
+S0219,FS-TWR-012,Free State,In-building,Grid + Generator,1,2005
+S0220,KZN-TWR-035,KwaZulu-Natal,Rooftop,Grid only,2,2017
+S0221,KZN-TWR-036,KwaZulu-Natal,Rooftop,Grid + Battery,4,2013
+S0222,WC-TWR-033,Western Cape,Rooftop,Grid + Generator,4,2014
+S0223,EC-TWR-018,Eastern Cape,Greenfield,Grid + Battery,2,2021
+S0224,FS-TWR-013,Free State,Rooftop,Grid + Generator,3,2015
+S0225,GP-TWR-069,Gauteng,Greenfield,Grid + Battery,2,2017
+S0226,FS-TWR-014,Free State,Greenfield,Grid only,1,2012
+S0227,GP-TWR-070,Gauteng,Rooftop,Grid + Battery,2,2010
+S0228,WC-TWR-034,Western Cape,Greenfield,Grid + Generator,3,2004
+S0229,EC-TWR-019,Eastern Cape,Rooftop,Grid + Generator,2,2007
+S0230,GP-TWR-071,Gauteng,Greenfield,Grid only,1,2006
+S0231,GP-TWR-072,Gauteng,Rooftop,Solar hybrid,1,2023
+S0232,KZN-TWR-037,KwaZulu-Natal,Rooftop,Solar hybrid,2,2014
+S0233,FS-TWR-015,Free State,Greenfield,Grid + Battery,2,2018
+S0234,WC-TWR-035,Western Cape,Greenfield,Grid + Battery,1,2023
+S0235,FS-TWR-016,Free State,Greenfield,Grid + Battery,2,2011
+S0236,MP-TWR-022,Mpumalanga,In-building,Grid + Battery,2,2012
+S0237,WC-TWR-036,Western Cape,Greenfield,Grid + Generator,2,2020
+S0238,MP-TWR-023,Mpumalanga,Greenfield,Solar hybrid,4,2010
+S0239,GP-TWR-073,Gauteng,Rooftop,Solar hybrid,3,2023
+S0240,GP-TWR-074,Gauteng,Rooftop,Grid + Generator,2,2019
+S0241,MP-TWR-024,Mpumalanga,Greenfield,Grid + Battery,1,2010
+S0242,MP-TWR-025,Mpumalanga,Rooftop,Grid + Generator,1,2009
+S0243,GP-TWR-075,Gauteng,Rooftop,Grid + Battery,1,2011
+S0244,WC-TWR-037,Western Cape,Greenfield,Grid + Battery,3,2004
+S0245,EC-TWR-020,Eastern Cape,Greenfield,Grid + Battery,1,2006
+S0246,NW-TWR-012,North West,In-building,Grid + Generator,1,2011
+S0247,EC-TWR-021,Eastern Cape,Greenfield,Grid + Battery,4,2009
+S0248,KZN-TWR-038,KwaZulu-Natal,Greenfield,Grid only,3,2023
+S0249,KZN-TWR-039,KwaZulu-Natal,Greenfield,Solar hybrid,2,2013
+S0250,KZN-TWR-040,KwaZulu-Natal,Rooftop,Grid + Generator,2,2006

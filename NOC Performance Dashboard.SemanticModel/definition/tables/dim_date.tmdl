@@ -1,0 +1,130 @@
+/// Calendar, one row per day from 1 January 2025 to 30 November 2026. Marked as the date table.
+table dim_date
+	lineageTag: 5fc4df29-e03a-4df9-8784-0f2b7d014b77
+	dataCategory: Time
+
+	/// Calendar date. Key of the date table.
+	column date
+		dataType: dateTime
+		isUnique
+		formatString: Long Date
+		lineageTag: 30d6c86f-0915-4c71-94fc-1c946b480971
+		summarizeBy: none
+		sourceColumn: date
+
+		variation Variation
+			isDefault
+			relationship: 210cdc5b-140e-48e9-a502-dab94526fc5f
+			defaultHierarchy: LocalDateTable_4ee2211c-9f05-4d2d-9245-c2303b44e12b.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	/// Calendar year.
+	column year
+		dataType: int64
+		formatString: 0
+		lineageTag: ad9abfa1-5cab-4d75-a67a-ad515beefa7f
+		summarizeBy: none
+		sourceColumn: year
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Calendar quarter, Q1 to Q4.
+	column quarter
+		dataType: string
+		lineageTag: 81226070-aee4-4484-b083-119a2b867bac
+		summarizeBy: none
+		sourceColumn: quarter
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Month number, 1 to 12. Sorts month_name.
+	column month_num
+		dataType: int64
+		formatString: 0
+		lineageTag: edb9e00d-9d26-4e1f-84d3-40f9ada5f0b7
+		summarizeBy: none
+		sourceColumn: month_num
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Short month name, sorted in calendar order.
+	column month_name
+		dataType: string
+		lineageTag: 09a6c74a-b30e-4275-8541-43265c8120e8
+		summarizeBy: none
+		sourceColumn: month_name
+		sortByColumn: month_num
+
+		annotation SummarizationSetBy = Automatic
+
+	/// First day of the month, shown as month and year. Use it for monthly trends.
+	column year_month
+		dataType: dateTime
+		formatString: mmm yyyy
+		lineageTag: f3359711-c254-4393-9a2d-36acb55b2d50
+		summarizeBy: none
+		sourceColumn: year_month
+
+		variation Variation
+			isDefault
+			relationship: b3122f20-b8b2-4069-89f1-5a13bde9966c
+			defaultHierarchy: LocalDateTable_f482f3cd-8fe1-4267-9668-2bee0678ac6e.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	/// Week number in the year.
+	column week_of_year
+		dataType: int64
+		formatString: 0
+		lineageTag: c10cc3eb-3cdf-4391-8dea-feadc8505084
+		summarizeBy: none
+		sourceColumn: week_of_year
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Short day name.
+	column day_of_week
+		dataType: string
+		lineageTag: 3170e802-7136-4088-83f8-575bdfa32fcb
+		summarizeBy: none
+		sourceColumn: day_of_week
+
+		annotation SummarizationSetBy = Automatic
+
+	/// TRUE on Saturday and Sunday.
+	column is_weekend
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 4a8f967d-3805-481d-b593-d0a038673289
+		summarizeBy: none
+		sourceColumn: is_weekend
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Synthetic grid stress index, 0 to 6. Illustrative only, not official Eskom data.
+	column load_shedding_index
+		dataType: int64
+		formatString: 0
+		lineageTag: 6af903e4-0ecf-44e0-8691-e794d40fc185
+		summarizeBy: none
+		sourceColumn: load_shedding_index
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_date = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\dim_date.csv"),[Delimiter=",", Columns=10, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"date", type date}, {"year", Int64.Type}, {"quarter", type text}, {"month_num", Int64.Type}, {"month_name", type text}, {"year_month", type date}, {"week_of_year", Int64.Type}, {"day_of_week", type text}, {"is_weekend", type logical}, {"load_shedding_index", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

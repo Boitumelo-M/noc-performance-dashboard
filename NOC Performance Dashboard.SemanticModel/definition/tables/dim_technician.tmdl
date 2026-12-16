@@ -1,0 +1,55 @@
+/// Field technicians, identified by ID only. Synthetic data.
+table dim_technician
+	lineageTag: f2a4495e-11fe-4340-8046-fdd5b6ff90e6
+
+	/// Technician key. No names are used.
+	column tech_id
+		dataType: string
+		lineageTag: 79e81736-7894-49dc-8738-6a64d1e64e46
+		summarizeBy: none
+		sourceColumn: tech_id
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Province where the technician is based.
+	column base_region
+		dataType: string
+		lineageTag: c7871b16-5958-4ce5-aed7-cb55e625ad81
+		summarizeBy: none
+		sourceColumn: base_region
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Field team, for example Field Ops GP.
+	column team
+		dataType: string
+		lineageTag: 6f231d88-803f-4c3b-9c53-db72ce12c5be
+		summarizeBy: none
+		sourceColumn: team
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Junior, Intermediate or Senior.
+	column experience_band
+		dataType: string
+		lineageTag: a317c8bd-e2e2-45d6-8d1d-c40c354c26ef
+		summarizeBy: none
+		sourceColumn: experience_band
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_technician = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\dim_technician.csv"),[Delimiter=",", Columns=4, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Column1", type text}, {"Column2", type text}, {"Column3", type text}, {"Column4", type text}}),
+				    #"Promoted Headers" = Table.PromoteHeaders(#"Changed Type", [PromoteAllScalars=true]),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Promoted Headers",{{"tech_id", type text}, {"base_region", type text}, {"team", type text}, {"experience_band", type text}})
+				in
+				    #"Changed Type1"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

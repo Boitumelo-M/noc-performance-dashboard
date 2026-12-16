@@ -1,0 +1,54 @@
+/// Ticket priorities P1 to P4, with their SLA targets.
+table dim_priority
+	lineageTag: fb0676cb-c10a-4b3d-94d0-2eff64cae4f6
+
+	/// Priority key, P1 to P4.
+	column priority
+		dataType: string
+		lineageTag: 88c6940b-78b4-4364-ada1-6ba68d2c1c60
+		summarizeBy: none
+		sourceColumn: priority
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Critical, High, Medium or Low.
+	column priority_name
+		dataType: string
+		lineageTag: ab75551f-6d41-4998-b424-a6c2d0edecfe
+		summarizeBy: none
+		sourceColumn: priority_name
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Minutes allowed from opening a ticket to acknowledging it.
+	column response_target_min
+		dataType: int64
+		formatString: 0
+		lineageTag: 507fca0a-1e21-4843-be6f-7ed73285d5df
+		summarizeBy: none
+		sourceColumn: response_target_min
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Hours allowed from opening a ticket to resolving it.
+	column resolution_target_hrs
+		dataType: int64
+		formatString: 0
+		lineageTag: 19b82cda-fb6e-4983-8744-5e7ebd61c4bc
+		summarizeBy: none
+		sourceColumn: resolution_target_hrs
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_priority = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\dim_priority.csv"),[Delimiter=",", Columns=4, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"priority", type text}, {"priority_name", type text}, {"response_target_min", Int64.Type}, {"resolution_target_hrs", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

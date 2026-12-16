@@ -1,0 +1,169 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "site_detail_incidents",
+  "position": {
+    "x": 32,
+    "y": 740,
+    "z": 12000,
+    "height": 308,
+    "width": 920,
+    "tabOrder": 12000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_incidents_raw"
+                    }
+                  },
+                  "Property": "incident_id"
+                }
+              },
+              "queryRef": "fact_incidents_raw.incident_id",
+              "nativeQueryRef": "incident_id",
+              "displayName": "Ticket"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_incidents_raw"
+                    }
+                  },
+                  "Property": "opened_at"
+                }
+              },
+              "queryRef": "fact_incidents_raw.opened_at",
+              "nativeQueryRef": "opened_at",
+              "displayName": "Opened"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_fault"
+                    }
+                  },
+                  "Property": "fault_description"
+                }
+              },
+              "queryRef": "dim_fault.fault_description",
+              "nativeQueryRef": "fault_description",
+              "displayName": "Fault"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_incidents_raw"
+                    }
+                  },
+                  "Property": "priority"
+                }
+              },
+              "queryRef": "fact_incidents_raw.priority",
+              "nativeQueryRef": "priority",
+              "displayName": "Priority"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_incidents_raw"
+                    }
+                  },
+                  "Property": "status"
+                }
+              },
+              "queryRef": "fact_incidents_raw.status",
+              "nativeQueryRef": "status",
+              "displayName": "Status"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_incidents_raw"
+                    }
+                  },
+                  "Property": "ResolutionHours"
+                }
+              },
+              "queryRef": "fact_incidents_raw.ResolutionHours",
+              "nativeQueryRef": "ResolutionHours",
+              "displayName": "Hours to resolve"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_incidents_raw"
+                    }
+                  },
+                  "Property": "assigned_tech_id"
+                }
+              },
+              "queryRef": "fact_incidents_raw.assigned_tech_id",
+              "nativeQueryRef": "assigned_tech_id",
+              "displayName": "Technician"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "fact_incidents_raw"
+                  }
+                },
+                "Property": "opened_at"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": false
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Incident tickets, newest first'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

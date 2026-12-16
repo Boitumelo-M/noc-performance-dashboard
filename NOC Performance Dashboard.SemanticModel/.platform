@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "NOC Performance Dashboard"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "3ab13305-471d-4241-9544-4d17b810796e"
+  }
+}

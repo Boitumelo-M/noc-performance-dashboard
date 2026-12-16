@@ -1,0 +1,130 @@
+/// Holds all report measures in one place. Contains no data.
+table _Measures
+	lineageTag: b86fa8d9-bdf0-4f41-ba8f-f0c12ec0d2f6
+
+	/// Number of incident tickets, after duplicate tickets are removed.
+	measure 'Total Incidents' = COUNTROWS ( fact_incidents_raw )
+		formatString: #,0
+		displayFolder: Volume
+		lineageTag: 4dc8d637-b0ba-44c3-b6e8-439ea16793f1
+
+	/// Number of incidents whose status is Open.
+	measure 'Open Incidents' = CALCULATE ( [Total Incidents], fact_incidents_raw[status] = "Open" )
+		formatString: #,0
+		displayFolder: Volume
+		lineageTag: d11c852f-b43b-43a7-bf6e-777035d38154
+
+	/// Number of incidents that caused a service outage.
+	measure 'Service Affecting Incidents' = CALCULATE ( [Total Incidents], fact_incidents_raw[service_affecting] = TRUE () )
+		formatString: #,0
+		displayFolder: Volume
+		lineageTag: 7b29531c-f726-4dbb-81c6-301c5df1a20f
+
+	/// Change in incidents compared with the month before. Use it with a month from dim_date on the visual or filter.
+	measure 'Incidents MoM %' =
+			VAR Curr = [Total Incidents]
+			VAR Prev = CALCULATE ( [Total Incidents], DATEADD ( dim_date[date], -1, MONTH ) )
+			RETURN
+			    DIVIDE ( Curr - Prev, Prev )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Volume
+		lineageTag: c4ca9726-6a81-48a9-ae20-209abd9be1a0
+
+	/// Mean time to resolve: average hours from opened to resolved. Leaves out open tickets and tickets with invalid dates.
+	measure 'MTTR (hrs)' =
+			CALCULATE (
+			    AVERAGE ( fact_incidents_raw[ResolutionHours] ),
+			    fact_incidents_raw[IsValid] = TRUE (),
+			    NOT ISBLANK ( fact_incidents_raw[ResolutionHours] )
+			)
+		formatString: #,0.00
+		displayFolder: SLA
+		lineageTag: 80a562ef-5b31-45e5-aaa6-e66d4905f401
+
+	/// Average minutes from a ticket being opened to the NOC acknowledging it.
+	measure 'Avg Response (min)' = AVERAGE ( fact_incidents_raw[ResponseMinutes] )
+		formatString: #,0.0
+		displayFolder: SLA
+		lineageTag: 64debb1d-0892-4a6c-992c-2c6d38caf646
+
+	/// Number of resolved, valid incidents fixed within the resolution target for their priority.
+	measure 'Resolution SLA Met' =
+			SUMX (
+			    FILTER ( fact_incidents_raw, fact_incidents_raw[IsValid] && NOT ISBLANK ( fact_incidents_raw[ResolutionHours] ) ),
+			    IF ( fact_incidents_raw[ResolutionHours] <= RELATED ( dim_priority[resolution_target_hrs] ), 1, 0 )
+			)
+		formatString: #,0
+		displayFolder: SLA
+		lineageTag: 26a7944e-1eb3-4a05-baf2-d725ce38b56a
+
+	/// Share of resolved, valid incidents fixed within the resolution target for their priority.
+	measure 'Resolution SLA %' =
+			DIVIDE (
+			    [Resolution SLA Met],
+			    CALCULATE (
+			        [Total Incidents],
+			        fact_incidents_raw[IsValid] = TRUE (),
+			        NOT ISBLANK ( fact_incidents_raw[ResolutionHours] )
+			    )
+			)
+		formatString: 0.0%
+		displayFolder: SLA
+		lineageTag: 443c146d-3995-4355-bdc7-d366fcbe0eda
+
+	/// Share of incidents acknowledged within the response target for their priority.
+	measure 'Response SLA %' =
+			DIVIDE (
+			    SUMX (
+			        fact_incidents_raw,
+			        IF ( fact_incidents_raw[ResponseMinutes] <= RELATED ( dim_priority[response_target_min] ), 1, 0 )
+			    ),
+			    [Total Incidents]
+			)
+		formatString: 0.0%
+		displayFolder: SLA
+		lineageTag: e6873259-1401-4983-b3e8-1eee551a41f4
+
+	/// Share of incidents where the NOC validated the root cause.
+	measure 'RCA Validation %' =
+			DIVIDE (
+			    CALCULATE ( [Total Incidents], fact_incidents_raw[root_cause_validated] = "Y" ),
+			    [Total Incidents]
+			)
+		formatString: 0.0%
+		displayFolder: Quality
+		lineageTag: 5bee5455-38af-4b50-8d29-c1d67c1bd809
+
+	/// Share of incidents reopened after they were closed.
+	measure 'Reopen Rate %' = DIVIDE ( CALCULATE ( [Total Incidents], fact_incidents_raw[reopened] = "Y" ), [Total Incidents] )
+		formatString: 0.0%
+		displayFolder: Quality
+		lineageTag: ea225103-6d21-4f80-ac61-a12e43cc1eef
+
+	/// Share of all site minutes without a service-affecting outage, using 1,440 minutes for each site and day.
+	measure 'Availability %' =
+			DIVIDE (
+			    SUMX ( fact_site_availability_daily, 1440 - fact_site_availability_daily[downtime_min] ),
+			    COUNTROWS ( fact_site_availability_daily ) * 1440
+			)
+		formatString: 0.000%
+		displayFolder: Availability
+		lineageTag: 76d33f91-05e4-4f92-9f00-4d663fe9aa61
+
+	/// Total hours of service-affecting outage across the selected sites and days.
+	measure 'Downtime (hrs)' = DIVIDE ( SUM ( fact_site_availability_daily[downtime_min] ), 60 )
+		formatString: #,0.0
+		displayFolder: Availability
+		lineageTag: fa2c1acb-0493-4b53-bfe5-791c3a7af2d8
+
+	/// Empty column that keeps the measures group in place. Not for use in reports.
+	column Placeholder
+		isHidden
+		lineageTag: fb135eae-8122-4cc9-87df-699804b8c308
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Placeholder]
+
+	partition _Measures = calculated
+		mode: import
+		source = ROW ( "Placeholder", BLANK () )
+

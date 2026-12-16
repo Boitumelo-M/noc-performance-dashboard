@@ -1,0 +1,63 @@
+/// Daily downtime and availability, one row per site per day. Synthetic data.
+table fact_site_availability_daily
+	lineageTag: 41b2c59e-2da7-494c-a5e0-33b121e9b8cf
+
+	/// Site key. Links to dim_site.
+	column site_id
+		dataType: string
+		lineageTag: f02c362d-9318-4e3d-9499-3568911ad216
+		summarizeBy: none
+		sourceColumn: site_id
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Calendar date. Links to dim_date.
+	column date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 650926c8-52d3-4d94-9ab1-64a46ec40c36
+		summarizeBy: none
+		sourceColumn: date
+
+		variation Variation
+			isDefault
+			relationship: 0a493cf4-e9ee-496c-95c1-16bc66a8789b
+			defaultHierarchy: LocalDateTable_61704425-8056-4b69-82f6-99ddb3bc747a.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	/// Minutes of service-affecting outage that day, with overlapping incidents merged.
+	column downtime_min
+		dataType: double
+		formatString: #,0.0
+		lineageTag: fa1c20d8-88db-44ba-a251-146c40e286fe
+		summarizeBy: sum
+		sourceColumn: downtime_min
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Availability for the site and day, from 0 to 100. Use the Availability % measure for totals.
+	column availability_pct
+		dataType: double
+		formatString: 0.00
+		lineageTag: 25df0f4d-6751-4f43-ad35-70af7f88da3c
+		summarizeBy: none
+		sourceColumn: availability_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_site_availability_daily = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\fact_site_availability_daily.csv"),[Delimiter=",", Columns=4, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    // en-US so the decimal point is read correctly on a PC that uses decimal commas
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"site_id", type text}, {"date", type date}, {"downtime_min", type number}, {"availability_pct", type number}}, "en-US")
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

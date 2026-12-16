@@ -1,0 +1,6 @@
+/// Folder that holds the CSV files. Change this if the project is moved.
+expression DataFolder = "C:\noc-performance-dashboard\data" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: e281058c-f4aa-4bcc-915c-28ee4b5f69f1
+
+	annotation PBI_ResultType = Text
+

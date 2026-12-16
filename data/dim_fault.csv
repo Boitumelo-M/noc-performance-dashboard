@@ -1,0 +1,17 @@
+fault_code,fault_category,fault_description,default_priority
+PWR-01,Power,Mains failure,P2
+PWR-02,Power,Generator failed to start,P1
+PWR-03,Power,Battery bank low voltage,P2
+PWR-04,Power,Rectifier fault,P2
+TX-01,Transmission,Microwave link down,P1
+TX-02,Transmission,Microwave link degraded,P3
+TX-03,Transmission,Fibre cut,P1
+ENV-01,Environmental,High shelter temperature,P3
+ENV-02,Environmental,Air conditioner failure,P3
+ENV-03,Environmental,Water ingress,P2
+SEC-01,Security,Intrusion alarm,P2
+SEC-02,Security,Battery theft,P1
+SEC-03,Security,Vandalism to fence or gate,P3
+EQP-01,Equipment,Aviation warning light failure,P3
+EQP-02,Equipment,Tenant equipment alarm,P2
+EQP-03,Equipment,Door contact sensor fault,P4

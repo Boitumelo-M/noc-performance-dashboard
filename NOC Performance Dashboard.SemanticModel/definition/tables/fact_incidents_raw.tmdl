@@ -1,0 +1,185 @@
+/// Incident tickets, one row per ticket, cleaned in Power Query: duplicates removed, priorities standardised, invalid dates flagged. Synthetic data.
+table fact_incidents_raw
+	lineageTag: 1e2f8bcf-b263-49cc-a7dd-68f497360fd2
+
+	/// Ticket number, for example INC0000001. Unique after cleaning.
+	column incident_id
+		dataType: string
+		lineageTag: d68bfb3d-e05c-46e9-a1b1-20282ce74aee
+		summarizeBy: none
+		sourceColumn: incident_id
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Site where the alarm was raised. Links to dim_site.
+	column site_id
+		dataType: string
+		lineageTag: 1e7aeb7d-c97a-4ac9-9ca1-1db43c7641dd
+		summarizeBy: none
+		sourceColumn: site_id
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Fault type. Links to dim_fault.
+	column fault_code
+		dataType: string
+		lineageTag: fdbff4f4-5c95-4224-9365-3aed0e74b32b
+		summarizeBy: none
+		sourceColumn: fault_code
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Ticket priority, standardised to P1 to P4. Links to dim_priority.
+	column priority
+		dataType: string
+		lineageTag: 883e54b0-5c57-44f3-b67a-330dcd72e9ea
+		summarizeBy: none
+		sourceColumn: priority
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Date and time the ticket was created.
+	column opened_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 530435dc-7bea-4658-abda-c9548c5d1fca
+		summarizeBy: none
+		sourceColumn: opened_at
+
+		variation Variation
+			isDefault
+			relationship: 0263139c-418a-426d-a1b1-f93064d02c4b
+			defaultHierarchy: LocalDateTable_fb0d1819-3bb6-4965-8e79-ad57aba7b520.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Date and time the NOC acknowledged the ticket.
+	column acknowledged_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 72ddec13-8fab-431e-9524-95de424ada15
+		summarizeBy: none
+		sourceColumn: acknowledged_at
+
+		variation Variation
+			isDefault
+			relationship: 52f9ff2d-0127-42de-92ba-a93d7be5ec21
+			defaultHierarchy: LocalDateTable_33232bf6-8dd2-4ca9-8174-21f8d6a04a80.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Date and time service was restored. Blank for open tickets.
+	column resolved_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: ec98f8cf-10ea-4301-82d0-be65b53661e8
+		summarizeBy: none
+		sourceColumn: resolved_at
+
+		variation Variation
+			isDefault
+			relationship: e99c00fc-b09e-42f1-8bbe-458745a22f8f
+			defaultHierarchy: LocalDateTable_b54f6090-b136-4fc4-b035-f9d561bebc11.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Closed, Resolved (not yet closed) or Open.
+	column status
+		dataType: string
+		lineageTag: 664e56a6-a0cd-4fb6-92db-2ecb42387fb1
+		summarizeBy: none
+		sourceColumn: status
+
+		annotation SummarizationSetBy = Automatic
+
+	/// TRUE when the fault caused a service outage.
+	column service_affecting
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: ba22b9ed-0e8c-4609-93bb-78cca105166e
+		summarizeBy: none
+		sourceColumn: service_affecting
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Field technician dispatched, or Unassigned when none was recorded. Links to dim_technician.
+	column assigned_tech_id
+		dataType: string
+		lineageTag: cb8f18a2-264a-465b-896d-e3944208127d
+		summarizeBy: none
+		sourceColumn: assigned_tech_id
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Y when the NOC validated the root cause, otherwise N.
+	column root_cause_validated
+		dataType: string
+		lineageTag: 63f1f675-5040-443d-9bb4-b184a622f3cb
+		summarizeBy: none
+		sourceColumn: root_cause_validated
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Y when the ticket was reopened after closure, otherwise N.
+	column reopened
+		dataType: string
+		lineageTag: 17862840-a879-435e-b9c9-477faec116a6
+		summarizeBy: none
+		sourceColumn: reopened
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Date the ticket was created, without the time. Links to dim_date.
+	column opened_date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: eb74177b-bdc1-44c0-b863-eb4410ef1bd4
+		summarizeBy: none
+		sourceColumn: opened_date
+
+	/// Hours from opened to resolved. Blank for open tickets and negative when the dates are invalid.
+	column ResolutionHours
+		dataType: double
+		formatString: #,0.00
+		lineageTag: fc1ac630-9e97-4eed-b972-7186cf7ddc06
+		summarizeBy: none
+		sourceColumn: ResolutionHours
+
+	/// Minutes from opened to acknowledged.
+	column ResponseMinutes
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 93dfb0ec-9ef7-4d00-a20c-7823fa15be00
+		summarizeBy: none
+		sourceColumn: ResponseMinutes
+
+	/// FALSE when the resolved time is earlier than the opened time. MTTR and resolution SLA leave these tickets out.
+	column IsValid
+		dataType: boolean
+		lineageTag: 2a5cc318-0ee5-4b22-bae9-73918bf61a9f
+		summarizeBy: none
+		sourceColumn: IsValid
+
+	partition fact_incidents_raw = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\fact_incidents_raw.csv"),[Delimiter=",", Columns=12, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"incident_id", type text}, {"site_id", type text}, {"fault_code", type text}, {"priority", type text}, {"opened_at", type datetime}, {"acknowledged_at", type datetime}, {"resolved_at", type datetime}, {"status", type text}, {"service_affecting", type logical}, {"assigned_tech_id", type text}, {"root_cause_validated", type text}, {"reopened", type text}}, "en-US"),
+				    // "Priority 2", "p1", "P3 " and "4" all become P1 to P4
+				    #"Standardised Priority" = Table.TransformColumns(#"Changed Type", {{"priority", each "P" & Text.Select(_, {"0".."9"}), type text}}),
+				    #"Blank Technician to Null" = Table.ReplaceValue(#"Standardised Priority", "", null, Replacer.ReplaceValue, {"assigned_tech_id"}),
+				    // One row per incident, preferring the copy that has a technician
+				    #"Sorted Rows" = Table.Buffer(Table.Sort(#"Blank Technician to Null", {{"incident_id", Order.Ascending}, {"assigned_tech_id", Order.Descending}})),
+				    #"Removed Duplicates" = Table.Distinct(#"Sorted Rows", {"incident_id"}),
+				    #"Labelled Unassigned" = Table.ReplaceValue(#"Removed Duplicates", null, "Unassigned", Replacer.ReplaceValue, {"assigned_tech_id"}),
+				    #"Added Opened Date" = Table.AddColumn(#"Labelled Unassigned", "opened_date", each DateTime.Date([opened_at]), type date),
+				    #"Added ResolutionHours" = Table.AddColumn(#"Added Opened Date", "ResolutionHours", each if [resolved_at] = null then null else Duration.TotalHours([resolved_at] - [opened_at]), type number),
+				    #"Added ResponseMinutes" = Table.AddColumn(#"Added ResolutionHours", "ResponseMinutes", each if [acknowledged_at] = null then null else Duration.TotalMinutes([acknowledged_at] - [opened_at]), type number),
+				    #"Added IsValid" = Table.AddColumn(#"Added ResponseMinutes", "IsValid", each [resolved_at] = null or [resolved_at] >= [opened_at], type logical)
+				in
+				    #"Added IsValid"
+
+	annotation PBI_ResultType = Table
+

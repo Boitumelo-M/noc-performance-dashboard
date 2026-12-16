@@ -1,0 +1,52 @@
+/// Fault types, grouped into categories. Synthetic data.
+table dim_fault
+	lineageTag: a7c85675-d185-43e4-8513-3f831311f23d
+
+	/// Unique fault key, for example PWR-02.
+	column fault_code
+		dataType: string
+		lineageTag: d91837bc-8e33-4cd9-98e2-5a00fead9a29
+		summarizeBy: none
+		sourceColumn: fault_code
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Power, Transmission, Environmental, Security or Equipment.
+	column fault_category
+		dataType: string
+		lineageTag: 4050f879-7e00-47ee-bc0e-cbaa882e813c
+		summarizeBy: none
+		sourceColumn: fault_category
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Plain description of the alarm or fault.
+	column fault_description
+		dataType: string
+		lineageTag: fc2c7977-6fc9-4736-8f8d-e3c0dca3b8c5
+		summarizeBy: none
+		sourceColumn: fault_description
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Priority normally given to this fault.
+	column default_priority
+		dataType: string
+		lineageTag: ee8703cd-6ce1-4c37-861a-0307c493376a
+		summarizeBy: none
+		sourceColumn: default_priority
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_fault = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\dim_fault.csv"),[Delimiter=",", Columns=4, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"fault_code", type text}, {"fault_category", type text}, {"fault_description", type text}, {"default_priority", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+
