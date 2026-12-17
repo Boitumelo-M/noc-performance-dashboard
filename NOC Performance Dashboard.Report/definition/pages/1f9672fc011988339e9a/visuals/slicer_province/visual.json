@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "slicer_province",
   "position": {
     "x": 1608,
@@ -28,8 +28,8 @@
               },
               "queryRef": "dim_site.region",
               "nativeQueryRef": "region",
-              "displayName": "Province",
-              "active": true
+              "active": true,
+              "displayName": "Province"
             }
           ]
         }
@@ -67,6 +67,11 @@
               }
             }
           }
+        }
+      ],
+      "general": [
+        {
+          "properties": {}
         }
       ]
     },

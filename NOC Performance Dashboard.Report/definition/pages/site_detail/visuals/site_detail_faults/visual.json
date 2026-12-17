@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "site_detail_faults",
   "position": {
     "x": 968,
@@ -28,8 +28,8 @@
               },
               "queryRef": "dim_fault.fault_description",
               "nativeQueryRef": "fault_description",
-              "displayName": "Fault",
-              "active": true
+              "active": true,
+              "displayName": "Fault"
             }
           ]
         },
@@ -67,8 +67,7 @@
             },
             "direction": "Descending"
           }
-        ],
-        "isDefaultSort": false
+        ]
       }
     },
     "objects": {

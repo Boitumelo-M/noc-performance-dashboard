@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "site_health_type",
   "position": {
     "x": 1208,
@@ -28,8 +28,8 @@
               },
               "queryRef": "dim_site.site_type",
               "nativeQueryRef": "site_type",
-              "displayName": "Site type",
-              "active": true
+              "active": true,
+              "displayName": "Site type"
             }
           ]
         },
@@ -67,8 +67,7 @@
             },
             "direction": "Ascending"
           }
-        ],
-        "isDefaultSort": false
+        ]
       }
     },
     "objects": {

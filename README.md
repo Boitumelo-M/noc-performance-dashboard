@@ -10,9 +10,11 @@ An operations dashboard for a fictional South African tower company. It tracks i
 
 - **P1 incidents miss their target most often.** Only 60.7% are resolved within 4 hours, against 75.5% for all incidents.
 - **Two faults drive most P1 misses.** Battery theft meets the P1 target 6.2% of the time and fibre cuts 44.3%. Generator failures, the most common P1 fault, meet it 90.9% of the time.
-- **Incident volumes are falling.** January to November 2026 had 13% fewer incidents than the same months in 2025 (5,453 against 6,269).
+- **Incident volumes are falling.** January to November 2026 had 13% fewer incidents than the same months in 2025 (5,453 against 6,269). Almost all of the drop is in power faults, which fell 31%, while other faults fell 1%.
+- **Power faults rise with load shedding.** They go from 3.9 a day at index 0 to 11.0 a day at index 3. Other faults stay at about 11 to 12 a day. Levels 4 and 5 cover only 12 days, so they are left out of this comparison.
 - **Network availability is 99.552%.** Free State is lowest at 99.310% and Eastern Cape highest at 99.669%.
-- **Sites with only grid power are down the most.** They reach 99.485% availability, against 99.589% for solar hybrid sites.
+- **Sites with only grid power are down the most.** They reach 99.485% availability, against 99.589% for solar hybrid sites. They also log 26.0 power incidents per site, against 12.0 for solar hybrid.
+- **Workload is uneven.** Western Cape technicians handle 415 tickets each and Northern Cape technicians 103. Northern Cape still has the lowest resolution SLA, at 65.6%, so workload alone does not explain missed targets.
 
 Because the data is synthetic, these findings show the method, not real network performance.
 
@@ -24,6 +26,8 @@ Because the data is synthetic, these findings show the method, not real network 
 | SLA deep dive | Where are targets missed, by month, fault, province and site? |
 | Site health | Which sites, power setups and site types are down the most? |
 | Site detail | What is going wrong at one site? Opened by drill through from the other pages. |
+| Power and load shedding | How much does grid stress drive power faults, and which power setups cope best? |
+| Team workload | How are tickets shared between field teams, and how well are they closed? |
 
 ![SLA deep dive page](images/sla-deep-dive.png)
 
@@ -32,6 +36,10 @@ Because the data is synthetic, these findings show the method, not real network 
 ![Site detail page](images/site-detail.png)
 
 *Site detail, shown here for all sites before a site is picked.*
+
+![Power and load shedding page](images/power-and-load-shedding.png)
+
+![Team workload page](images/team-workload.png)
 
 ## How it was built
 
@@ -51,7 +59,7 @@ Two fact tables, incidents and daily site availability, are linked to site, faul
 
 **3. DAX**
 
-There are 13 measures, including MTTR, response and resolution SLA %, availability % and month-on-month change. See [docs/dax_measures.md](docs/dax_measures.md).
+There are 19 measures, including MTTR, response and resolution SLA %, availability %, and power incidents per day. See [docs/dax_measures.md](docs/dax_measures.md).
 
 **4. Validation**
 
@@ -81,11 +89,6 @@ python scripts/generate_data.py --out data --seed 42
 | `NOC Performance Dashboard.Report/` | Report pages and visuals |
 | `NOC Performance Dashboard.SemanticModel/` | Tables, relationships, Power Query and DAX |
 | `data/` | Synthetic CSV files |
-| `docs/` | [Data dictionary](docs/data_dictionary.md) and [DAX measures](docs/dax_measures.md) |
+| `docs/` | [Data dictionary](docs/data_dictionary.md), [DAX measures](docs/dax_measures.md) and [requirements brief](docs/requirements_brief.md) |
 | `images/` | Dashboard screenshots |
 | `scripts/` | Python data generator |
-
-## Next steps
-
-- Power and load shedding page: how strongly grid instability drives power faults
-- Team workload page: tickets per team, root cause validation and reopen rates

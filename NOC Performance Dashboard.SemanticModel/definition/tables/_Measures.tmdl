@@ -116,6 +116,42 @@ table _Measures
 		displayFolder: Availability
 		lineageTag: fa2c1acb-0493-4b53-bfe5-791c3a7af2d8
 
+	/// Number of incidents in the Power fault category.
+	measure 'Power Incidents' = CALCULATE ( [Total Incidents], dim_fault[fault_category] = "Power" )
+		formatString: #,0
+		displayFolder: Power
+		lineageTag: d4b898e8-1c73-430d-aae5-66fcc3baa856
+
+	/// Average number of power incidents per calendar day in the selection. Use it to compare load shedding levels, because some levels have many more days than others.
+	measure 'Power Incidents per Day' = DIVIDE ( [Power Incidents], COUNTROWS ( dim_date ) )
+		formatString: #,0.00
+		displayFolder: Power
+		lineageTag: 44764a02-0864-44c5-bd40-d32291d65d56
+
+	/// Average number of incidents outside the Power category per calendar day in the selection.
+	measure 'Other Incidents per Day' = DIVIDE ( [Total Incidents] - [Power Incidents], COUNTROWS ( dim_date ) )
+		formatString: #,0.00
+		displayFolder: Power
+		lineageTag: 8df703f5-726a-4324-a7ad-75959e553663
+
+	/// Average number of power incidents per site in the selection.
+	measure 'Power Incidents per Site' = DIVIDE ( [Power Incidents], COUNTROWS ( dim_site ) )
+		formatString: #,0.0
+		displayFolder: Power
+		lineageTag: 4fd44bb2-71ab-4e7a-a320-07d1efd36f0f
+
+	/// Average daily load shedding index, from 0 to 6. The index is synthetic, not official Eskom data.
+	measure 'Avg Load Shedding Index' = AVERAGE ( dim_date[load_shedding_index] )
+		formatString: 0.00
+		displayFolder: Power
+		lineageTag: cef0d4ac-c99d-4ed4-a048-cbd2865b0478
+
+	/// Assigned incidents divided by the number of technicians in the selection. Leaves out unassigned tickets.
+	measure 'Incidents per Technician' = DIVIDE ( CALCULATE ( [Total Incidents], KEEPFILTERS ( fact_incidents_raw[assigned_tech_id] <> "Unassigned" ) ), COUNTROWS ( dim_technician ) )
+		formatString: #,0.0
+		displayFolder: Workload
+		lineageTag: 16a23c02-9f30-4833-87c2-f1e5dc4ea640
+
 	/// Empty column that keeps the measures group in place. Not for use in reports.
 	column Placeholder
 		isHidden

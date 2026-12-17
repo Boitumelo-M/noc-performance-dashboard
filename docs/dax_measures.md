@@ -155,3 +155,61 @@ Total hours of service-affecting outage across the selected sites and days.
 Downtime (hrs) =
 DIVIDE ( SUM ( fact_site_availability_daily[downtime_min] ), 60 )
 ```
+
+## Power
+
+### Power Incidents
+
+Number of incidents in the Power fault category.
+
+```DAX
+Power Incidents =
+CALCULATE ( [Total Incidents], dim_fault[fault_category] = "Power" )
+```
+
+### Power Incidents per Day
+
+Average number of power incidents per calendar day in the selection. Use it to compare load shedding levels, because some levels have many more days than others.
+
+```DAX
+Power Incidents per Day =
+DIVIDE ( [Power Incidents], COUNTROWS ( dim_date ) )
+```
+
+### Other Incidents per Day
+
+Average number of incidents outside the Power category per calendar day in the selection.
+
+```DAX
+Other Incidents per Day =
+DIVIDE ( [Total Incidents] - [Power Incidents], COUNTROWS ( dim_date ) )
+```
+
+### Power Incidents per Site
+
+Average number of power incidents per site in the selection.
+
+```DAX
+Power Incidents per Site =
+DIVIDE ( [Power Incidents], COUNTROWS ( dim_site ) )
+```
+
+### Avg Load Shedding Index
+
+Average daily load shedding index, from 0 to 6. The index is synthetic, not official Eskom data.
+
+```DAX
+Avg Load Shedding Index =
+AVERAGE ( dim_date[load_shedding_index] )
+```
+
+## Workload
+
+### Incidents per Technician
+
+Assigned incidents divided by the number of technicians in the selection. Leaves out unassigned tickets.
+
+```DAX
+Incidents per Technician =
+DIVIDE ( CALCULATE ( [Total Incidents], KEEPFILTERS ( fact_incidents_raw[assigned_tech_id] <> "Unassigned" ) ), COUNTROWS ( dim_technician ) )
+```

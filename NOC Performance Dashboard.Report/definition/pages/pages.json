@@ -4,7 +4,9 @@
     "1f9672fc011988339e9a",
     "sla_deep_dive",
     "site_health",
-    "site_detail"
+    "site_detail",
+    "power_load_shedding",
+    "team_workload"
   ],
-  "activePageName": "1f9672fc011988339e9a"
+  "activePageName": "team_workload"
 }

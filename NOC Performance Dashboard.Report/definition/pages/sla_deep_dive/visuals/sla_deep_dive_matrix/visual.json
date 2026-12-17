@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "sla_deep_dive_matrix",
   "position": {
     "x": 32,
@@ -28,8 +28,8 @@
               },
               "queryRef": "dim_site.region",
               "nativeQueryRef": "region",
-              "displayName": "Province",
-              "active": true
+              "active": true,
+              "displayName": "Province"
             },
             {
               "field": {
@@ -44,8 +44,8 @@
               },
               "queryRef": "dim_site.site_name",
               "nativeQueryRef": "site_name",
-              "displayName": "Site",
-              "active": false
+              "active": false,
+              "displayName": "Site"
             }
           ]
         },
@@ -126,8 +126,7 @@
             },
             "direction": "Ascending"
           }
-        ],
-        "isDefaultSort": false
+        ]
       }
     },
     "visualContainerObjects": {
